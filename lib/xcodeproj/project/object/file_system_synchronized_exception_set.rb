@@ -1,5 +1,4 @@
 require 'xcodeproj/project/object_attributes'
-require 'xcodeproj/project/object/helpers/groupable_helper'
 
 module Xcodeproj
   class Project
@@ -35,7 +34,7 @@ module Xcodeproj
         attribute :platform_filters_by_relative_path, Hash
 
         def display_name
-          "Exceptions for \"#{GroupableHelper.parent(self).display_name}\" folder in \"#{target.name}\" target"
+          'PBXFileSystemSynchronizedBuildFileExceptionSet'
         end
       end
 
@@ -54,7 +53,7 @@ module Xcodeproj
         attribute :platform_filters_by_relative_path, Hash
 
         def display_name
-          "Exceptions for \"#{GroupableHelper.parent(self).display_name}\" folder in \"#{build_phase.name}\" build phase"
+          'PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet'
         end
       end
     end
